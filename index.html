@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luis Alberto Prats | Vectraweb Desarrollador Full Stack</title>
+    <meta name="description"
+        content="Portfolio de Luis Alberto Prats, Desarrollador Full Stack y fundador de Vectraweb. Experto en Python, JavaScript y C++.">
+    
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230a0a0a'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui, sans-serif' font-weight='800' font-size='45' fill='%2300d2ff'>LP.</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: #141414;
+            --accent-blue: #00d2ff;
+            --accent-blue-rgb: 0, 210, 255;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --header-height: 80px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        .logo {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        #vector-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(14px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            cursor: pointer;
+            font-size: 1.8rem;
+            color: var(--accent-blue);
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(3.5rem, 12vw, 7rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 40%, var(--accent-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 0.9;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 3vw, 1.6rem);
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin-bottom: 3rem;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1.1rem 2.8rem;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-blue);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(var(--accent-blue-rgb), 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        .btn-outline:hover {
+            background: rgba(var(--accent-blue-rgb), 0.1);
+            transform: translateY(-5px);
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            display: inline-block;
+            position: relative;
+            font-weight: 800;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 40px;
+            height: 4px;
+            background-color: var(--accent-blue);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .skill-card {
+            background: linear-gradient(145deg, rgba(30, 30, 30, 0.6) 0%, rgba(15, 15, 15, 0.8) 100%);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .skill-card:hover {
+            border-color: rgba(var(--accent-blue-rgb), 0.4);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(var(--accent-blue-rgb), 0.2);
+        }
+
+        .skill-icon-container {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(var(--accent-blue-rgb), 0.2) 0%, rgba(var(--accent-blue-rgb), 0.05) 100%);
+            box-shadow: inset 0 0 0 1px rgba(var(--accent-blue-rgb), 0.3), 0 5px 15px rgba(0, 0, 0, 0.5);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-blue);
+            padding: 14px;
+        }
+
+        .skill-icon {
+            width: 100%;
+            height: 100%;
+            display: block;
+            fill: currentColor;
+            stroke: currentColor;
+            stroke-width: 0;
+        }
+
+        .skill-card h3 {
+            color: #fff;
+            margin-bottom: 1.2rem;
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .skill-tag {
+            background: rgba(20, 20, 20, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.6rem 1.4rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: #ccc;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            user-select: none;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .skill-tag:hover {
+            background: rgba(var(--accent-blue-rgb), 0.1);
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(var(--accent-blue-rgb), 0.2);
+        }
+
+        .projects-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        .project-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            background: rgba(20, 20, 20, 0.4);
+            padding: 3rem;
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+        }
+
+        .project-content h3 {
+            font-size: 2.22rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-tag {
+            background: rgba(var(--accent-blue-rgb), 0.1);
+            color: var(--accent-blue);
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border: 1px solid rgba(var(--accent-blue-rgb), 0.2);
+        }
+
+        .contact-card {
+            background: rgba(20, 20, 20, 0.4);
+            padding: 4rem 3rem;
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            width: 100%;
+            margin: 2rem auto 0 auto;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--accent-blue);
+            padding: 3rem;
+            border-radius: 24px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 0 50px rgba(var(--accent-blue-rgb), 0.2);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            color: var(--accent-blue);
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .modal-desc {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            padding: 4rem 0;
+            border-top: 1px solid var(--border-color);
+            margin-top: 5rem;
+            text-align: center;
+        }
+
+        footer p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 992px) {
+            .project-item {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 4rem;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="vector-canvas"></canvas>
+
+    <header>
+        <nav class="container">
+            <div class="logo">LP.</div>
+            <ul class="nav-links">
+                <li><a href="#home">Inicio</a></li>
+                <li><a href="#about">Acerca de</a></li>
+                <li><a href="#skills">Stack</a></li>
+                <li><a href="#projects">Proyectos</a></li>
+                <li><a href="#contact">Contacto</a></li>
+            </ul>
+            <div class="mobile-menu-btn">☰</div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero container">
+            <div class="hero-content">
+                <h1>LUIS ALBERTO PRATS</h1>
+                <p class="hero-subtitle">Desarrollador Full Stack & Fundador de <strong>Vectraweb</strong>. Ingeniería
+                    de precisión aplicada al desarrollo de software y aplicaciones web.</p>
+                <div class="cta-group">
+                    <a href="#projects" class="btn btn-primary">Ver Portafolio</a>
+                    <a href="#contact" class="btn btn-outline">Colaboremos</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="container reveal">
+            <div class="section-header">
+                <h2>Filosofía Técnica</h2>
+            </div>
+            <div class="about-content" style="max-width: 900px;">
+                <p style="font-size: 1.25rem; color: #ddd;">En <strong>Vectraweb</strong>, cada línea de código es un
+                    vector hacia la excelencia. Resolvemos problemas complejos con soluciones escalables de alto
+                    rendimiento.</p>
+                <br>
+                <p style="font-size: 1.2rem; color: var(--text-secondary);">Especializado en el desarrollo de sistemas
+                    críticos y plataformas web que requieren el máximo nivel de optimización técnica.</p>
+            </div>
+        </section>
+
+        <section id="skills" class="container reveal">
+            <div class="section-header">
+                <h2>Stack Tecnológico</h2>
+            </div>
+            <div class="skills-grid">
+                <!-- Frontend -->
+                <div class="skill-card">
+                    <div class="skill-icon-container">
+                        <svg class="skill-icon" viewBox="-11.5 -10.23174 23 20.46348"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="0" cy="0" r="2.05" fill="currentColor" />
+                            <g stroke="currentColor" stroke-width="1" fill="none">
+                                <ellipse rx="11" ry="4.2" />
+                                <ellipse rx="11" ry="4.2" transform="rotate(60)" />
+                                <ellipse rx="11" ry="4.2" transform="rotate(120)" />
+                            </g>
+                        </svg>
+                    </div>
+                    <h3>Frontend</h3>
+                    <p>Interfaces dinámicas de alta fidelidad.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag" data-tech="html5">HTML5</span>
+                        <span class="skill-tag" data-tech="css3">CSS3</span>
+                        <span class="skill-tag" data-tech="js">JavaScript</span>
+                        <span class="skill-tag" data-tech="react">React</span>
+                        <span class="skill-tag" data-tech="angular">Angular</span>
+                    </div>
+                </div>
+
+                <!-- Backend -->
+                <div class="skill-card">
+                    <div class="skill-icon-container">
+                        <svg class="skill-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                            fill="currentColor">
+                            <path
+                                d="M11.97 0C9.17 0 7.37 1.21 7.37 3.42v2.32H12V6.4H5.35C3.3 6.4 1.63 7.85 1.63 10.35v3.13c0 2.5 1.77 3.52 3.44 3.52h1.63v-2.31c0-2.34 1.94-4.32 4.31-4.32h5.1c2.32 0 4.13-1.74 4.13-4.11V3.42C20.24 1.15 18.25 0 15.44 0h-3.47ZM8.7 1.95a.86.86 0 1 1 0 1.73.86.86 0 0 1 0-1.73Z" />
+                            <path
+                                d="M12.03 24c2.8 0 4.6-1.21 4.6-3.42v-2.32H12v-.66h6.65c2.05 0 3.72-1.45 3.72-3.95v-3.13c0-2.5-1.77-3.52-3.44-3.52H17.3v2.31c0 2.34-1.94 4.32-4.31 4.32h-5.1c-2.32 0-4.13 1.74-4.13 4.11v4.11c0 2.27 1.99 3.42 4.8 3.42h3.47ZM15.3 22.05a.86.86 0 1 1 0-1.73.86.86 0 0 1 0 1.73Z" />
+                        </svg>
+                    </div>
+                    <h3>Backend</h3>
+                    <p>Lógica de negocio y servidores de alto volumen.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag" data-tech="python">Python</span>
+                        <span class="skill-tag" data-tech="django">Django</span>
+                        <span class="skill-tag" data-tech="php">PHP</span>
+                        <span class="skill-tag" data-tech="java">Java</span>
+                    </div>
+                </div>
+
+                <!-- Infraestructura -->
+                <div class="skill-card">
+                    <div class="skill-icon-container">
+                        <svg class="skill-icon" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"
+                            fill="currentColor">
+                            <path
+                                d="M448 80v48c0 44.2-100.3 80-224 80S0 172.2 0 128V80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c34-15.3 54.8-38.6 54.8-63.3v48c0 44.2-100.3 80-224 80S0 243.8 0 199.4v-48c0 24.7 20.8 48 54.8 63.3C103.5 236.8 160.2 248 224 248s120.5-11.2 169.2-33.3zM0 311.4v-48c0 24.7 20.8 48 54.8 63.3C103.5 348.8 160.2 360 224 360s120.5-11.2 169.2-33.3c34-15.3 54.8-38.6 54.8-63.3v48c0 44.2-100.3 80-224 80S0 355.6 0 311.4zM448 416c0 44.2-100.3 80-224 80S0 460.2 0 416v-48c0 24.7 20.8 48 54.8 63.3C103.5 453.6 160.2 464 224 464s120.5-10.4 169.2-32.7C427.2 416 448 392.7 448 368v48z" />
+                        </svg>
+                    </div>
+                    <h3>Infraestructura</h3>
+                    <p>Manejo de datos y optimización de recursos.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag" data-tech="mysql">MySQL</span>
+                        <span class="skill-tag" data-tech="postgresql">PostgreSQL</span>
+                        <span class="skill-tag" data-tech="cpp">C++</span>
+                        <span class="skill-tag" data-tech="management">Gestión Proyectos</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="container reveal">
+            <div class="section-header">
+                <h2>Desarrollo Aplicado</h2>
+            </div>
+            <div class="projects-list">
+                <div class="project-item">
+                    <div class="project-content">
+                        <h3>VectraOS Core</h3>
+                        <div class="project-tech"><span class="tech-tag">C++</span><span class="tech-tag">Systems</span>
+                        </div>
+                        <p style="color: var(--text-secondary);">Desarrollo de kernel experimental para procesamiento
+                            paralelo masivo y eficiencia de memoria.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="container reveal">
+            <div class="contact-card">
+                <h2 style="color: #fff; margin-bottom: 1rem; font-size: 2.5rem;">¿Listo para el próximo nivel?</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 2.5rem; font-size: 1.15rem;">Estoy disponible
+                    para nuevos proyectos y desafíos<br>técnicos de gran escala. ¿Hablamos?</p>
+                <a href="mailto:luchypra@gmail.com" class="btn btn-primary">Enviar Mensaje</a>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="techModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div class="modal-title" id="modalTitle">Tecnología</div>
+            <div class="modal-desc" id="modalDesc">Descripción breve...</div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Vectraweb. Diseñado con precisión vectorial por Luis Alberto Prats.</p>
+        </div>
+    </footer>
+
+    <script>
+        const techData = {
+            'html5': { title: 'HTML5', desc: 'El estándar fundamental para la estructura web. Permite la creación de sitios semánticos, accesibles y listos para multimedia sin plug-ins externos.' },
+            'css3': { title: 'CSS3', desc: 'Lenguaje de diseño encargado del estilo visual. Con él creamos layouts complejos, animaciones fluidas y experiencias responsivas para cualquier pantalla.' },
+            'js': { title: 'JavaScript', desc: 'El corazón de la interactividad web. Lo usamos para construir lógica compleja en el cliente, manejar estados y conectar interfaces con servidores.' },
+            'react': { title: 'React', desc: 'Biblioteca líder de interfaces. Ideal para crear SPAs (Single Page Apps) extremadamente rápidas gracias a su motor de Virtual DOM y componentes reutilizables.' },
+            'angular': { title: 'Angular', desc: 'Framework robusto de Google. Perfecto para aplicaciones empresariales masivas que requieren una estructura sólida, tipado fuerte y escalabilidad garantizada.' },
+            'python': { title: 'Python', desc: 'Lenguaje de propósito general reconocido por su legibilidad. Es nuestra herramienta clave para backend, automatización avanzada y análisis de datos crítico.' },
+            'django': { title: 'Django', desc: 'Framework web de alto nivel para Python. Nos permite desarrollar backends seguros y escalables en tiempo récord siguiendo el patrón DRY (Don\'t Repeat Yourself).' },
+            'php': { title: 'PHP', desc: 'Un clásico del lado del servidor. Ideal para el desarrollo rápido de sitios dinámicos y la integración directa con diversas infraestructuras de bases de datos.' },
+            'java': { title: 'Java', desc: 'Potencia y robustez corporativa. Utilizado para construir servicios de gran escala que deben ser seguros, confiables y capaces de manejar miles de procesos concurrentes.' },
+            'mysql': { title: 'MySQL', desc: 'El sistema de base de datos relacional más popular del mundo. Garantiza rapidez, confiabilidad y soporte masivo para el almacenamiento de datos estructurados.' },
+            'postgresql': { title: 'PostgreSQL', desc: 'La base de datos relacional objeto-relacional más avanzada. Perfecta cuando se requiere integridad de datos extrema y soporte para tipos de datos complejos.' },
+            'cpp': { title: 'C++', desc: 'Lenguaje de alto rendimiento. Lo empleamos en situaciones donde cada microsegundo cuenta: kernels, motores gráficos y software de procesamiento a bajo nivel.' },
+            'management': { title: 'Gestión de Proyectos', desc: 'Aplicación de metodologías ágiles y control de calidad. Aseguramos que los proyectos se entreguen en tiempo, forma y con la arquitectura técnica correcta.' }
+        };
+
+        function showTech(key) {
+            const data = techData[key];
+            if (!data) return;
+            document.getElementById('modalTitle').innerText = data.title;
+            document.getElementById('modalDesc').innerText = data.desc;
+            const modal = document.getElementById('techModal');
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('active'), 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('techModal');
+            modal.classList.remove('active');
+            setTimeout(() => modal.style.display = 'none', 300);
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('skill-tag')) {
+                const tech = e.target.getAttribute('data-tech');
+                if (tech) showTech(tech);
+            }
+            if (e.target.id === 'techModal') closeModal();
+        });
+
+        class VectorBackground {
+            constructor() {
+                this.canvas = document.getElementById('vector-canvas');
+                this.ctx = this.canvas.getContext('2d');
+                this.particles = [];
+                this.mouse = { x: null, y: null, radius: 200 };
+                this.accentColor = 'rgba(0, 210, 255, ';
+                this.resize();
+                this.init();
+                this.animate();
+                window.addEventListener('resize', () => { this.resize(); this.init(); });
+                window.addEventListener('mousemove', (e) => { this.mouse.x = e.x; this.mouse.y = e.y; });
+            }
+            resize() {
+                this.canvas.width = window.innerWidth;
+                this.canvas.height = window.innerHeight;
+            }
+            init() {
+                this.particles = [];
+                const count = window.innerWidth < 768 ? 40 : 80;
+                for (let i = 0; i < count; i++) {
+                    this.particles.push({
+                        x: Math.random() * this.canvas.width,
+                        y: Math.random() * this.canvas.height,
+                        vx: (Math.random() - 0.5) * 0.5,
+                        vy: (Math.random() - 0.5) * 0.5,
+                        size: 2
+                    });
+                }
+            }
+            animate() {
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                this.particles.forEach((p, i) => {
+                    p.x += p.vx; p.y += p.vy;
+                    if (p.x < 0 || p.x > this.canvas.width) p.vx *= -1;
+                    if (p.y < 0 || p.y > this.canvas.height) p.vy *= -1;
+
+                    if (this.mouse.x) {
+                        let dx = p.x - this.mouse.x; let dy = p.y - this.mouse.y;
+                        let dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < this.mouse.radius) {
+                            let f = (this.mouse.radius - dist) / this.mouse.radius;
+                            p.x += Math.cos(Math.atan2(dy, dx)) * f * 2.5;
+                            p.y += Math.sin(Math.atan2(dy, dx)) * f * 2.5;
+                        }
+                    }
+                    this.ctx.beginPath();
+                    this.ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    this.ctx.fillStyle = this.accentColor + '0.5)';
+                    this.ctx.fill();
+
+                    for (let j = i + 1; j < this.particles.length; j++) {
+                        let p2 = this.particles[j];
+                        let dx = p.x - p2.x; let dy = p.y - p2.y;
+                        let dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 150) {
+                            this.ctx.beginPath();
+                            this.ctx.strokeStyle = this.accentColor + (1 - dist / 150) * 0.2 + ')';
+                            this.ctx.lineWidth = 0.5;
+                            this.ctx.moveTo(p.x, p.y);
+                            this.ctx.lineTo(p2.x, p2.y);
+                            this.ctx.stroke();
+                        }
+                    }
+                });
+                requestAnimationFrame(() => this.animate());
+            }
+        }
+
+        const reveals = document.querySelectorAll('.reveal');
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+        }, { threshold: 0.1 });
+        reveals.forEach(el => scrollObserver.observe(el));
+
+        const mobileBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.querySelector('.nav-links');
+        mobileBtn.addEventListener('click', () => {
+            navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+            navMenu.style.flexDirection = 'column';
+            navMenu.style.position = 'absolute';
+            navMenu.style.top = '80px';
+            navMenu.style.left = '0';
+            navMenu.style.width = '100%';
+            navMenu.style.background = 'rgba(10, 10, 10, 0.98)';
+            navMenu.style.padding = '2rem';
+        });
+
+        window.onload = () => new VectorBackground();
+    </script>
+</body>
+
+</html>
